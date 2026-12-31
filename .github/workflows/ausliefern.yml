@@ -52,4 +52,5 @@ jobs:
       # Das Protokoll ist öffentlich, die Adresse der Station soll es nicht sein.
       - name: Ausliefern
         shell: bash
-        run: npx wrangler deploy 2>&1 | sed -E 's#[A-Za-z0-9.-]+\.workers\.dev#(Adresse: siehe Cloudflare)#g'
+        run: |
+          npx wrangler deploy 2>&1 | sed -E 's#[A-Za-z0-9.-]+\.workers\.dev#(Adresse: siehe Cloudflare)#g'
