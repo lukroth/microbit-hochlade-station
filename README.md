@@ -22,16 +22,25 @@ PC    /station   baut die Hex-Datei und lädt sie über WebUSB
 
 ## Einrichten
 
-1. Bei Cloudflare ein API-Token mit der Berechtigung *Account · Workers Scripts
-   · Edit* erstellen.
-2. Im Repo unter Settings → Secrets and variables → Actions
-   `CLOUDFLARE_API_TOKEN` und `CLOUDFLARE_ACCOUNT_ID` eintragen.
-3. Actions → *Prüfen und ausliefern* → *Run workflow*. Die Adresse steht danach
-   bei Cloudflare unter *Workers & Pages* → `microbit-station`.
-4. Am PC `…/station` in Chrome oder Edge öffnen, unten *PC einrichten oder aufräumen*.
+Schritt für Schritt, mit dem aktuellen Stand: [`OFFEN.md`](OFFEN.md). Es braucht
+ein beliebiges Cloudflare-Konto und zwei Secrets im Repo, `CLOUDFLARE_API_TOKEN`
+und `CLOUDFLARE_ACCOUNT_ID`. Danach liefert jeder Push auf `main` aus.
 
-Der Gratisplan von Cloudflare genügt. Wieder weg: Zuerst an jedem PC die
-Freigabe entfernen (gleiche Stelle auf der Seite), dann Actions → *Abbauen*.
+Der Gratisplan genügt: 100'000 Aufrufe pro Tag für das ganze Konto, die Seiten
+selbst zählen nicht.
+
+## Abbauen
+
+1. An jedem eingerichteten PC die Freigabe entfernen: auf der Station unter *PC
+   einrichten oder aufräumen*. Ist die Station schon weg, in der
+   Eingabeaufforderung als Administrator:
+
+   ```bat
+   reg delete "HKLM\SOFTWARE\Policies\Google\Chrome" /v WebUsbAllowDevicesForUrls /f
+   reg delete "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v WebUsbAllowDevicesForUrls /f
+   ```
+2. Actions → *Abbauen* → *Run workflow*: löscht den Worker samt Adresse.
+3. Das API-Token bei Cloudflare löschen, dann die zwei Secrets oder das ganze Repo.
 
 ## Lokal
 
