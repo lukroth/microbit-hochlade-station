@@ -15,12 +15,12 @@ const KEY = 'station-key';
 const station = new Station();
 
 const TITLES: Record<StatusFromStation['state'], (name: string) => [title: string, hint: string]> = {
-  leer: () => ['micro:bit einstecken', 'Danach auf dem iPad «Laden» drücken.'],
+  leer: () => ['micro:bit einstecken', 'Danach auf deinem Gerät «Laden» drücken.'],
   mehrere: () => ['Nur einen micro:bit einstecken', 'Es stecken gerade mehrere.'],
-  bereit: () => ['Bereit', 'Jetzt auf dem iPad «Laden» drücken.'],
+  bereit: () => ['Bereit', 'Jetzt auf deinem Gerät «Laden» drücken.'],
   laedt: name => [name, 'wird geladen – nicht ausstecken.'],
   fertig: name => [`${name} ✓`, 'Geladen. Bitte ausstecken.'],
-  fehler: name => [name, 'Das hat nicht geklappt. Auf dem iPad nochmals «Laden» drücken oder neu einstecken.'],
+  fehler: name => [name, 'Das hat nicht geklappt. Auf deinem Gerät nochmals «Laden» drücken oder neu einstecken.'],
 };
 
 async function main(): Promise<void> {

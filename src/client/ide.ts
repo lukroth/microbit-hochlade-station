@@ -8,6 +8,9 @@ export const IDE_ORIGIN = 'https://webtigerpython.ethz.ch';
 const READ_TIMEOUT_MS = 4000;
 const CONFIRM_ATTEMPTS = 8;
 const SAVE_DELAY_MS = 800;
+/** Auf dem Telefon Editor, Simulator und Konsole untereinander statt nebeneinander. */
+const NARROW_PX = 700;
+const STACKED = [[{ type: 'Editor', size: 38 }, { type: 'Canvas', size: 47 }, { type: 'Console', size: 15 }]];
 
 /** Die Antwort auf `get_files` kommt je nach Version als Map oder als Liste. */
 export function readFiles(data: unknown): Files | null {
@@ -36,7 +39,7 @@ export class Ide {
     window.addEventListener('message', event => {
       if (event.origin === IDE_ORIGIN && event.source === frame.contentWindow) this.receive(event.data);
     });
-    // Ohne die Leiste der IDE: Deren USB-Knopf kann auf dem iPad nichts, und
+    // Ohne die Leiste der IDE: Deren USB-Knopf kann auf Tablet und Telefon nichts, und
     // den Simulator startet sein eigener Knopf.
     frame.src = `${IDE_ORIGIN}/?hide_topbar=true`;
   }
@@ -60,7 +63,7 @@ export class Ide {
   private receive(message: { type?: unknown; data?: unknown } | null): void {
     if (!this.started) {
       this.started = true;
-      this.post('settings', { device: 'micro:bit' });
+      this.post('settings', { device: 'micro:bit', ...(window.innerWidth < NARROW_PX && { layout: STACKED }) });
       this.load();
     }
     if (message?.type === 'files_changed' && this.confirmed) this.saveSoon();

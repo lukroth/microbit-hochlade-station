@@ -1,8 +1,8 @@
-/** Was zwischen iPad, Server und Station hin- und hergeht. */
+/** Was zwischen Gerät, Server und Station hin- und hergeht. */
 
 export type Files = Record<string, string>;
 
-/** Zustand der Station, wie ihn die iPads sehen. */
+/** Zustand der Station, wie ihn die Geräte sehen. */
 export type StationState =
   | 'offline' // PC nicht verbunden
   | 'leer' // kein micro:bit eingesteckt

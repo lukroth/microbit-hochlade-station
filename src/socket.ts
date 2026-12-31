@@ -8,7 +8,7 @@ const RETRY_MAX_MS = 60_000;
 
 export interface SocketOptions {
   station: string;
-  protocols: [role: 'ipad' | 'station', value: string];
+  protocols: [role: 'client' | 'station', value: string];
   onOpen?: () => void;
   onMessage: (data: unknown) => void;
   onDown: () => void;
@@ -60,7 +60,7 @@ export function connect(options: SocketOptions) {
     retry = window.setTimeout(open, wait);
   }
 
-  /** Lebt die Verbindung noch? Ein schlafendes iPad merkt es sonst nicht. */
+  /** Lebt die Verbindung noch? Ein schlafendes Gerät merkt es sonst nicht. */
   function check(): void {
     const socket = ws;
     if (socket?.readyState !== WebSocket.OPEN) return;

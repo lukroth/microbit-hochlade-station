@@ -26,22 +26,29 @@ button.quiet { background: #fff; color: var(--ink); border: 1px solid var(--line
 .card h1 { font-size: 1.5rem; }
 .card input { font-size: 1.4rem; letter-spacing: 0.08em; text-transform: uppercase; }
 
-.ipad #app { height: 100dvh; display: flex; flex-direction: column; }
-.ipad header { display: flex; gap: 10px; align-items: center; padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)); padding-top: max(8px, env(safe-area-inset-top)); background: #fff; border-bottom: 1px solid var(--line); }
-.ipad header #name { width: 11rem; min-width: 7rem; }
-.ipad header #status { flex: 1; min-width: 0; color: var(--soft); }
-.ipad header #status::before { content: ''; display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.5em; border-radius: 50%; background: #94a3b8; }
-.ipad header #status[data-state='bereit']::before { background: var(--ok); }
-.ipad header #status[data-state='laedt']::before { background: var(--blue); }
-.ipad header #status[data-state='fertig']::before, .ipad header #status[data-state='fehler']::before, .ipad header #status[data-state='mehrere']::before { background: var(--warn); }
-.ipad header #status[data-state='offline']::before { background: var(--bad); }
-.ipad header .quiet { white-space: nowrap; font-size: 0.85rem; }
-.ipad header #send { min-width: 7rem; }
-.ipad iframe { flex: 1; width: 100%; border: 0; }
-#veil { position: fixed; inset: 61px 0 0; display: grid; place-content: center; background: #f8fafc; color: var(--soft); font-size: 1.2rem; }
-#toast { position: fixed; left: 50%; bottom: 28px; translate: -50% 0; max-width: min(90vw, 34rem); padding: 14px 20px; border-radius: 12px; background: var(--bad); color: #fff; font-weight: 600; box-shadow: 0 8px 30px #0f172a40; }
+.client #app { height: 100dvh; display: flex; flex-direction: column; }
+.client header { display: flex; gap: 10px; align-items: center; padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)); padding-top: max(8px, env(safe-area-inset-top)); background: #fff; border-bottom: 1px solid var(--line); }
+.client header #name { width: 11rem; min-width: 7rem; }
+.client header #status { flex: 1; min-width: 0; color: var(--soft); }
+.client header #status::before { content: ''; display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.5em; border-radius: 50%; background: #94a3b8; }
+.client header #status[data-state='bereit']::before { background: var(--ok); }
+.client header #status[data-state='laedt']::before { background: var(--blue); }
+.client header #status[data-state='fertig']::before, .client header #status[data-state='fehler']::before, .client header #status[data-state='mehrere']::before { background: var(--warn); }
+.client header #status[data-state='offline']::before { background: var(--bad); }
+.client header .quiet { white-space: nowrap; font-size: 0.85rem; }
+.client header #send { min-width: 7rem; }
+.client .ide { position: relative; flex: 1; min-height: 0; }
+.client iframe { display: block; width: 100%; height: 100%; border: 0; }
+#veil { position: absolute; inset: 0; display: grid; place-content: center; background: #f8fafc; color: var(--soft); font-size: 1.2rem; }
+#toast { position: fixed; left: 50%; bottom: 28px; translate: -50% 0; width: max-content; max-width: min(92vw, 34rem); padding: 14px 20px; border-radius: 12px; background: var(--bad); color: #fff; font-weight: 600; box-shadow: 0 8px 30px #0f172a40; }
 #toast[data-ok='true'] { background: var(--ok); }
-@media (max-width: 700px) { .ipad header { flex-wrap: wrap; } .ipad header #status { order: 5; flex-basis: 100%; } .ipad header #name { flex: 1; } }
+@media (max-width: 700px) {
+  .client header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .client header #name { width: auto; }
+  .client header #send { grid-area: 1 / 2; }
+  .client header #status { grid-area: 2 / 1; font-size: 0.95rem; }
+  .client header #change { grid-area: 2 / 2; min-height: 36px; padding: 0 10px; }
+}
 
 .station { display: flex; flex-direction: column; gap: 16px; padding: 24px; }
 .station main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; }

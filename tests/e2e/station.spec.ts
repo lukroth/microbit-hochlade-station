@@ -1,4 +1,4 @@
-import { expect, test, type Browser, type Page } from '@playwright/test';
+import { expect, test, type Browser, type BrowserContextOptions, type Page } from '@playwright/test';
 
 /**
  * Der ganze Weg mit echtem Server und echtem WebTigerPython der ETH. Nur der
@@ -15,8 +15,11 @@ async function openStation(browser: Browser): Promise<{ page: Page; code: string
   return { page, code };
 }
 
-async function openIpad(browser: Browser, code: string, name: string): Promise<Page> {
-  const page = await (await browser.newContext({ viewport: { width: 1180, height: 820 }, hasTouch: true })).newPage();
+const TABLET = { viewport: { width: 1180, height: 820 }, hasTouch: true };
+const PHONE = { viewport: { width: 393, height: 780 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 };
+
+async function openClient(browser: Browser, code: string, name: string, device: BrowserContextOptions = TABLET): Promise<Page> {
+  const page = await (await browser.newContext(device)).newPage();
   await page.goto(`/?s=${code}`);
   await page.locator('#name').fill(name);
   await expect(page.locator('#veil')).toBeHidden({ timeout: 60_000 });
@@ -24,10 +27,10 @@ async function openIpad(browser: Browser, code: string, name: string): Promise<P
   return page;
 }
 
-test('zwei iPads laden nacheinander, jedes auf seinen micro:bit', async ({ browser }) => {
+test('Tablet und Telefon laden nacheinander, jedes auf seinen micro:bit', async ({ browser }) => {
   const { page: pc, code } = await openStation(browser);
-  const mia = await openIpad(browser, code, 'Mia');
-  const noah = await openIpad(browser, code, 'Noah');
+  const mia = await openClient(browser, code, 'Mia');
+  const noah = await openClient(browser, code, 'Noah', PHONE);
   const send = (p: Page) => p.locator('#send');
 
   await expect(mia.locator('#status')).toHaveText('micro:bit am PC einstecken');
@@ -45,7 +48,7 @@ test('zwei iPads laden nacheinander, jedes auf seinen micro:bit', async ({ brows
   await expect(pc.locator('#title')).toHaveText('Mia ✓');
   await expect(noah.locator('#status')).toHaveText('Mia muss noch ausstecken');
   await pc.screenshot({ path: 'test-results/pc-fertig.png' });
-  await mia.screenshot({ path: 'test-results/ipad-fertig.png' });
+  await mia.screenshot({ path: 'test-results/geraet-fertig.png' });
 
   await usb(pc, "fake.unplug('a'); fake.plug('b'); fake.fail = true");
   await expect(send(noah)).toBeEnabled();
@@ -57,26 +60,28 @@ test('zwei iPads laden nacheinander, jedes auf seinen micro:bit', async ({ brows
   await send(noah).click();
   await expect(noah.locator('#toast')).toContainText('Geladen');
 
+  await noah.screenshot({ path: 'test-results/telefon-fertig.png' });
+
   expect(await usb(pc, 'return fake.loaded.map(l => l.serial)')).toEqual(['a', 'b']);
 });
 
-test('das iPad behält das Programm, merkt den Ausfall des PCs und findet ihn wieder', async ({ browser }) => {
+test('das Gerät behält das Programm, merkt den Ausfall des PCs und findet ihn wieder', async ({ browser }) => {
   const { page: pc, code } = await openStation(browser);
-  const ipad = await openIpad(browser, code, 'Lea');
-  const editor = () => ipad.frameLocator('#ide').locator('.cm-content').first();
+  const device = await openClient(browser, code, 'Lea');
+  const editor = () => device.frameLocator('#ide').locator('.cm-content').first();
   await editor().click();
-  await ipad.keyboard.press('ControlOrMeta+End');
-  await ipad.keyboard.type('# mein Zusatz');
-  await expect.poll(() => ipad.evaluate(() => localStorage.getItem('files')), { timeout: 30_000 }).toContain('# mein Zusatz');
-  await ipad.reload();
+  await device.keyboard.press('ControlOrMeta+End');
+  await device.keyboard.type('# mein Zusatz');
+  await expect.poll(() => device.evaluate(() => localStorage.getItem('files')), { timeout: 30_000 }).toContain('# mein Zusatz');
+  await device.reload();
   await expect(editor()).toContainText('# mein Zusatz', { timeout: 60_000 });
 
-  await expect(ipad.locator('#status')).toHaveText('micro:bit am PC einstecken');
+  await expect(device.locator('#status')).toHaveText('micro:bit am PC einstecken');
   await pc.goto('about:blank');
-  await expect(ipad.locator('#status')).toHaveText('PC nicht verbunden');
+  await expect(device.locator('#status')).toHaveText('PC nicht verbunden');
   await pc.goto('/station');
   await expect(pc.locator('#code')).toHaveText(code);
-  await expect(ipad.locator('#status')).toHaveText('micro:bit am PC einstecken');
+  await expect(device.locator('#status')).toHaveText('micro:bit am PC einstecken');
 });
 
 test('ein zweites Fenster übernimmt die Station', async ({ browser }) => {

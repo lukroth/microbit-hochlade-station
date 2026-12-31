@@ -42,7 +42,7 @@ const FAILURES: Record<FailReason, string> = {
   laden: 'Das Laden hat nicht geklappt. Stecke den micro:bit neu ein und versuche es nochmals.',
 };
 
-/** Kennung dieses iPads, damit es seinen micro:bit wiedererkennt. */
+/** Kennung dieses Geräts, damit es seinen micro:bit wiedererkennt. */
 const client = stored('client', () => newStationKey());
 
 function stored(key: string, create: () => string): string {
@@ -107,7 +107,7 @@ function start(station: string): void {
   });
   const socket = connect({
     station,
-    protocols: ['ipad', client],
+    protocols: ['client', client],
     onDown: () => {
       status = { t: 'status', state: 'offline', name: '', mine: false };
       if (sending !== null) finish({ ok: false, reason: 'offline' });

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseJob } from '../../shared/protocol.ts';
 import { formatStationId, newStationKey, normalizeStationId, STATION_ID, STATION_KEY, stationIdFor } from '../../shared/stationId.ts';
-import { readFiles } from '../../src/ipad/ide.ts';
+import { readFiles } from '../../src/client/ide.ts';
 import { allowCommands, allowFile, policyValue, removeCommands, removeFile } from '../../src/station/policy.ts';
 
 describe('Code der Station', () => {

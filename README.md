@@ -1,10 +1,11 @@
 # micro:bit-Station (Prototyp)
 
-Programme vom iPad über einen Windows-PC auf einen micro:bit laden: am PC
-einstecken, auf dem iPad «Laden» drücken, fertig.
+Programme vom Tablet oder Telefon über einen Windows-PC auf einen micro:bit
+laden: am PC einstecken, auf dem eigenen Gerät «Laden» drücken, fertig. Das
+Gerät braucht nur einen Browser, egal ob iOS oder Android.
 
 ```
-iPad  /          WebTigerPython der ETH im Iframe, Name, Knopf «Laden»
+Gerät /          WebTigerPython der ETH im Iframe, Name, Knopf «Laden»
   │ WebSocket
 Worker  /ws      ein Durable Object pro Station, reicht nur durch
   │ WebSocket
@@ -15,7 +16,7 @@ PC    /station   baut die Hex-Datei und lädt sie über WebUSB
   (`src/station/machine.ts`). Davor ist er für alle frei: Steckt Mia ein und
   drückt Noah zuerst, landet Noahs Programm darauf. Der PC zeigt den Namen gross.
 - **Gespeichert** wird auf dem Server nichts. Programm und Name liegen im
-  Browser des iPads.
+  Browser des Geräts.
 - **Der Code der Station** ist aus einem Schlüssel abgeleitet, den nur der PC
   kennt. Wer den Code hat, kann senden, sich aber nicht als Station ausgeben.
 

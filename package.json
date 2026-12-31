@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Prototyp: Code vom iPad über einen Windows-PC auf einen micro:bit laden",
+  "description": "Prototyp: Code vom Tablet oder Telefon über einen Windows-PC auf einen micro:bit laden",
   "scripts": {
     "dev": "vite build --mode test && wrangler dev --port 8787",
     "build": "tsc --noEmit && tsc --noEmit -p worker && vite build",

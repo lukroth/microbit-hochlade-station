@@ -14,7 +14,7 @@ import type { Env } from './index.ts';
 const MAX_CLIENTS = 80;
 const MIN_JOB_INTERVAL_MS = 1000;
 
-type Attachment = { role: 'ipad'; client: string; lastJob: number } | { role: 'station'; status: StatusFromStation | null };
+type Attachment = { role: 'client'; client: string; lastJob: number } | { role: 'station'; status: StatusFromStation | null };
 
 const attachment = (ws: WebSocket) => ws.deserializeAttachment() as Attachment;
 const send = (ws: WebSocket, message: object) => {
@@ -26,7 +26,7 @@ const send = (ws: WebSocket, message: object) => {
 };
 
 /**
- * Ein Raum pro Station: reicht Aufträge der iPads an den PC weiter und dessen
+ * Ein Raum pro Station: reicht Aufträge der Geräte an den PC weiter und dessen
  * Zustand zurück. Gespeichert wird nichts. Dank Hibernation kostet eine offene,
  * aber stille Verbindung keine Laufzeit.
  */
@@ -45,9 +45,9 @@ export class StationRoom extends DurableObject<Env> {
       this.ctx.acceptWebSocket(server, ['station']);
       server.serializeAttachment({ role: 'station', status: null } satisfies Attachment);
     } else {
-      if (this.ctx.getWebSockets('ipad').length >= MAX_CLIENTS) return new Response('Zu viele Geräte', { status: 503 });
-      this.ctx.acceptWebSocket(server, ['ipad', `c:${value}`]);
-      server.serializeAttachment({ role: 'ipad', client: value!, lastJob: 0 } satisfies Attachment);
+      if (this.ctx.getWebSockets('client').length >= MAX_CLIENTS) return new Response('Zu viele Geräte', { status: 503 });
+      this.ctx.acceptWebSocket(server, ['client', `c:${value}`]);
+      server.serializeAttachment({ role: 'client', client: value!, lastJob: 0 } satisfies Attachment);
       send(server, this.statusFor(value!));
     }
     return new Response(null, { status: 101, webSocket: client, headers: { 'Sec-WebSocket-Protocol': role! } });
@@ -86,7 +86,7 @@ export class StationRoom extends DurableObject<Env> {
     }
   }
 
-  private fromClient(ws: WebSocket, from: Extract<Attachment, { role: 'ipad' }>, data: unknown): void {
+  private fromClient(ws: WebSocket, from: Extract<Attachment, { role: 'client' }>, data: unknown): void {
     const job = parseJob(data);
     const fail = (id: string, reason: Result['reason']) => send(ws, { t: 'result', job: id, ok: false, reason } satisfies Result);
     if (job === null) {
@@ -115,9 +115,9 @@ export class StationRoom extends DurableObject<Env> {
   }
 
   private broadcast(except?: WebSocket): void {
-    for (const ws of this.ctx.getWebSockets('ipad')) {
+    for (const ws of this.ctx.getWebSockets('client')) {
       const at = attachment(ws);
-      if (at.role === 'ipad') send(ws, this.statusFor(at.client, except));
+      if (at.role === 'client') send(ws, this.statusFor(at.client, except));
     }
   }
 }

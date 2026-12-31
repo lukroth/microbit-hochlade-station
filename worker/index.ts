@@ -27,7 +27,7 @@ export default {
     if (protocols[0] === 'station') {
       const key = protocols[1] ?? '';
       if (!STATION_KEY.test(key) || (await stationIdFor(key)) !== station) return refuse(403, 'Falscher Schlüssel');
-    } else if (protocols[0] !== 'ipad' || !/^[\w-]{8,64}$/.test(protocols[1] ?? '')) {
+    } else if (protocols[0] !== 'client' || !/^[\w-]{8,64}$/.test(protocols[1] ?? '')) {
       return refuse(400, 'Unbekannte Rolle');
     }
     return env.ROOMS.get(env.ROOMS.idFromName(station)).fetch(request);
