@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { parseJob } from '../../shared/protocol.ts';
 import { formatStationId, newStationKey, normalizeStationId, STATION_ID, STATION_KEY, stationIdFor } from '../../shared/stationId.ts';
 import { readFiles } from '../../src/ipad/ide.ts';
-import { allowFile, policyValue, removeFile } from '../../src/station/policy.ts';
+import { allowCommands, allowFile, policyValue, removeCommands, removeFile } from '../../src/station/policy.ts';
 
 describe('Code der Station', () => {
   it('folgt aus dem Schlüssel und übersteht das Abtippen', async () => {
@@ -43,6 +43,10 @@ describe('Freigabe für Chrome und Edge', () => {
     const values = [...text.matchAll(/^"WebUsbAllowDevicesForUrls"="(.*)"\r$/gm)].map(m => JSON.parse(m[1]!.replace(/\\(.)/g, '$1')));
     expect(values).toEqual([policyValue('https://station.example'), policyValue('https://station.example')]);
     expect(policyValue('x')[0]!.devices).toEqual([{ vendor_id: 3368, product_id: 516 }]);
+    const typed = allowCommands('https://station.example').split('\r\n');
+    expect(typed.map(c => c.match(/^reg add "(.*?)"/)![1])).toEqual(['HKLM\\SOFTWARE\\Policies\\Google\\Chrome', 'HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge']);
+    for (const c of typed) expect(JSON.parse(c.match(/\/d "(.*)" \/f$/)![1]!.replace(/\\"/g, '"'))).toEqual(policyValue('https://station.example'));
+    expect(removeCommands().split('\r\n')).toHaveLength(2);
     expect(removeFile()).toContain('"WebUsbAllowDevicesForUrls"=-');
   });
 });

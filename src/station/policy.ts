@@ -13,5 +13,11 @@ const file = (value: string) =>
 
 export const allowFile = (origin: string): string => file(`"${JSON.stringify(policyValue(origin)).replace(/["\\]/g, '\\$&')}"`);
 
+/** Dasselbe als Befehle für die Eingabeaufforderung (nicht PowerShell: `\\"` gilt dort anders). */
+export const allowCommands = (origin: string): string =>
+  KEYS.map(key => `reg add "HKLM\\SOFTWARE\\Policies\\${key}" /v ${NAME} /t REG_SZ /d "${JSON.stringify(policyValue(origin)).replace(/"/g, '\\"')}" /f`).join('\r\n');
+
+export const removeCommands = (): string => KEYS.map(key => `reg delete "HKLM\\SOFTWARE\\Policies\\${key}" /v ${NAME} /f`).join('\r\n');
+
 /** Ein Minus statt eines Werts löscht den Eintrag. */
 export const removeFile = (): string => file('-');

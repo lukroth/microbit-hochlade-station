@@ -22,20 +22,39 @@
     </main>
     <p id="net" class="error" hidden>Keine Verbindung zum Server. Es wird weiter versucht.</p>
     <details>
-      <summary>PC einrichten</summary>
-      <p>
-        <b>Damit Chrome nie nachfragt</b> (einmal pro PC, mit Admin-Rechten): Datei herunterladen, doppelklicken, bestätigen, Chrome neu starten.
-        Hat die Schule diese Einstellung schon selbst gesetzt, wird sie ersetzt: dann vorher bei der IT nachfragen.
-      </p>
-      <p>
-        <button id="allow" type="button">Freigabe herunterladen</button>
-        <button id="revoke" type="button" class="quiet">Freigabe wieder entfernen</button>
-      </p>
-      <p>
-        <b>Ohne Admin-Rechte:</b> jeden micro:bit einmal einstecken und hier auswählen. Dieser Browser merkt ihn sich.
-      </p>
-      <p><button id="ask" type="button" class="quiet">Eingesteckten micro:bit freigeben</button></p>
-      <p>Dieses Fenster offen lassen und den Ruhezustand des PCs ausschalten. Pro PC nur einen micro:bit einstecken.</p>
+      <summary>PC einrichten oder aufräumen</summary>
+      <section>
+        <h2>Einrichten: Chrome und Edge fragen nie nach</h2>
+        <p>
+          Einmal pro PC, mit Admin-Rechten: Datei herunterladen, doppelklicken, bestätigen, Browser neu starten. Hat die Schule diese Einstellung
+          schon selbst gesetzt, wird sie ersetzt: dann vorher bei der IT nachfragen.
+        </p>
+        <p><button id="allow" type="button">Freigabe herunterladen</button></p>
+        <p>Oder in der Eingabeaufforderung, als Administrator geöffnet:</p>
+        <div id="allowCommands" class="commands">
+          <pre></pre>
+          <button type="button" class="quiet">Befehle kopieren</button>
+        </div>
+      </section>
+      <section>
+        <h2>Ohne Admin-Rechte</h2>
+        <p>Jeden micro:bit einmal einstecken und hier auswählen. Dieser Browser merkt ihn sich.</p>
+        <p><button id="ask" type="button" class="quiet">Eingesteckten micro:bit freigeben</button></p>
+      </section>
+      <section>
+        <h2>Im Betrieb</h2>
+        <p>Dieses Fenster offen lassen und den Ruhezustand des PCs ausschalten. Nur einen micro:bit aufs Mal einstecken.</p>
+      </section>
+      <section>
+        <h2>Aufräumen: die Freigabe wieder entfernen</h2>
+        <p>Wird die Station nicht mehr gebraucht, auf jedem eingerichteten PC: Datei herunterladen, doppelklicken, bestätigen, Browser neu starten.</p>
+        <p><button id="revoke" type="button" class="quiet">Datei zum Entfernen herunterladen</button></p>
+        <p>Oder in der Eingabeaufforderung, als Administrator geöffnet. «Nicht gefunden» heisst nur, dass dort nichts eingetragen war.</p>
+        <div id="revokeCommands" class="commands">
+          <pre></pre>
+          <button type="button" class="quiet">Befehle kopieren</button>
+        </div>
+      </section>
     </details>
     <div id="overlay" role="alert" hidden></div>
     <script type="module" src="/src/station/main.ts"></script>

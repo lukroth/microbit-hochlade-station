@@ -27,10 +27,10 @@ PC    /station   baut die Hex-Datei und lädt sie über WebUSB
    `CLOUDFLARE_API_TOKEN` und `CLOUDFLARE_ACCOUNT_ID` eintragen.
 3. Actions → *Prüfen und ausliefern* → *Run workflow*. Die Adresse steht danach
    bei Cloudflare unter *Workers & Pages* → `microbit-station`.
-4. Am PC `…/station` in Chrome oder Edge öffnen, unten *PC einrichten*.
+4. Am PC `…/station` in Chrome oder Edge öffnen, unten *PC einrichten oder aufräumen*.
 
-Der Gratisplan von Cloudflare genügt. Wieder weg: Am PC *Freigabe wieder
-entfernen*, dann Actions → *Abbauen*.
+Der Gratisplan von Cloudflare genügt. Wieder weg: Zuerst an jedem PC die
+Freigabe entfernen (gleiche Stelle auf der Seite), dann Actions → *Abbauen*.
 
 ## Lokal
 

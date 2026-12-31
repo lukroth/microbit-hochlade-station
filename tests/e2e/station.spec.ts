@@ -83,6 +83,13 @@ test('ein zweites Fenster übernimmt die Station', async ({ browser }) => {
   const { page: pc } = await openStation(browser);
   const second = await pc.context().newPage();
   await second.goto('/station');
+  await second.locator('summary').click();
+  await expect(second.locator('#allowCommands pre')).toContainText('http://localhost:8787');
+  await second.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await second.locator('#revokeCommands button').click();
+  await expect(second.locator('#revokeCommands button')).toHaveText('Kopiert ✓');
+  expect(await second.evaluate(() => navigator.clipboard.readText())).toContain('reg delete');
+  await second.screenshot({ path: 'test-results/pc-einrichten.png', fullPage: true });
   await expect(pc.locator('#overlay')).toContainText('anderen Fenster');
   await expect(second.locator('#overlay')).toBeHidden();
 });

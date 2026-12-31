@@ -7,7 +7,7 @@ import { formatStationId, newStationKey, STATION_KEY, stationIdFor } from '../..
 import { byId, download } from '../dom.ts';
 import { connect } from '../socket.ts';
 import { Station } from './machine.ts';
-import { allowFile, removeFile } from './policy.ts';
+import { allowCommands, allowFile, removeCommands, removeFile } from './policy.ts';
 import { buildProgram, ProgramError } from './program.ts';
 import '../style.css';
 
@@ -124,6 +124,20 @@ function showCode(id: string): void {
 function showSetup(): void {
   byId('allow').onclick = () => download('microbit-freigabe-ein.reg', allowFile(location.origin));
   byId('revoke').onclick = () => download('microbit-freigabe-aus.reg', removeFile());
+  showCommands('allowCommands', allowCommands(location.origin));
+  showCommands('revokeCommands', removeCommands());
+}
+
+function showCommands(id: string, commands: string): void {
+  const box = byId(id);
+  const button = box.querySelector('button')!;
+  box.querySelector('pre')!.textContent = commands;
+  button.onclick = async () => {
+    // Mit Zeilenende, damit nach dem Einfügen auch der letzte Befehl läuft.
+    await navigator.clipboard.writeText(`${commands}\r\n`);
+    button.textContent = 'Kopiert ✓';
+    setTimeout(() => (button.textContent = 'Befehle kopieren'), 2000);
+  };
 }
 
 /** Hält den Bildschirm wach, solange das Fenster sichtbar ist. */
