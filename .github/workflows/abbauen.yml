@@ -1,0 +1,28 @@
+name: Abbauen
+
+# Löscht den Worker samt Durable Object und Adresse bei Cloudflare.
+on:
+  workflow_dispatch:
+    inputs:
+      bestaetigung:
+        description: 'Zum Bestätigen «microbit-station» eintippen'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  abbauen:
+    if: inputs.bestaetigung == 'microbit-station'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx wrangler delete microbit-station --force
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

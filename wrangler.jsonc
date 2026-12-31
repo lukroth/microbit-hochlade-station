@@ -1,0 +1,19 @@
+{
+  "name": "microbit-station",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  // Nur die Adresse *.workers.dev: ohne eigene Domain, DNS-Eintrag oder Route.
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Seiten liefert Cloudflare direkt aus, nur der WebSocket ruft den Worker auf.
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/ws"]
+  },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "StationRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["StationRoom"] }],
+  // Keine Protokolle: Namen und Programme sollen nirgends liegen bleiben.
+  "observability": { "enabled": false }
+}

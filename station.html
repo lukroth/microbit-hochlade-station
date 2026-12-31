@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231d4ed8'/%3E%3Cpath d='M8 3v7M5 7.500l3 3 3-3M4 13h8' stroke='white' stroke-width='1.600' fill='none'/%3E%3C/svg%3E" />
+    <title>micro:bit-Station</title>
+  </head>
+  <body class="station" data-state="leer">
+    <main>
+      <section class="now" aria-live="polite">
+        <h1 id="title">micro:bit einstecken</h1>
+        <p id="hint"></p>
+        <progress id="bar" max="1" value="0" aria-label="Fortschritt" hidden></progress>
+      </section>
+      <aside>
+        <h2>iPad verbinden</h2>
+        <div id="qr" role="img" aria-label="QR-Code dieser Station"></div>
+        <p>oder <b id="host"></b> öffnen und den Code eintippen:</p>
+        <p id="code"></p>
+      </aside>
+    </main>
+    <p id="net" class="error" hidden>Keine Verbindung zum Server. Es wird weiter versucht.</p>
+    <details>
+      <summary>PC einrichten</summary>
+      <p>
+        <b>Damit Chrome nie nachfragt</b> (einmal pro PC, mit Admin-Rechten): Datei herunterladen, doppelklicken, bestätigen, Chrome neu starten.
+        Hat die Schule diese Einstellung schon selbst gesetzt, wird sie ersetzt: dann vorher bei der IT nachfragen.
+      </p>
+      <p>
+        <button id="allow" type="button">Freigabe herunterladen</button>
+        <button id="revoke" type="button" class="quiet">Freigabe wieder entfernen</button>
+      </p>
+      <p>
+        <b>Ohne Admin-Rechte:</b> jeden micro:bit einmal einstecken und hier auswählen. Dieser Browser merkt ihn sich.
+      </p>
+      <p><button id="ask" type="button" class="quiet">Eingesteckten micro:bit freigeben</button></p>
+      <p>Dieses Fenster offen lassen und den Ruhezustand des PCs ausschalten. Pro PC nur einen micro:bit einstecken.</p>
+    </details>
+    <div id="overlay" role="alert" hidden></div>
+    <script type="module" src="/src/station/main.ts"></script>
+  </body>
+</html>

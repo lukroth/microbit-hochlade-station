@@ -1,0 +1,29 @@
+{
+  "name": "microbit-station",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Prototyp: Code vom iPad über einen Windows-PC auf einen micro:bit laden",
+  "scripts": {
+    "dev": "vite build --mode test && wrangler dev --port 8787",
+    "build": "tsc --noEmit && tsc --noEmit -p worker && vite build",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@microbit/microbit-connection": "^1.0.3",
+    "@microbit/microbit-fs": "^0.11.0",
+    "@tigerpython/robotics-libraries": "^1.4.2",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261227.1",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.6.12",
+    "@types/w3c-web-usb": "^1.0.14",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

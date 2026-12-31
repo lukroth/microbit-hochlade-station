@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231d4ed8'/%3E%3Cpath d='M8 3v7M5 7.500l3 3 3-3M4 13h8' stroke='white' stroke-width='1.600' fill='none'/%3E%3C/svg%3E" />
+    <title>Auf den micro:bit laden</title>
+  </head>
+  <body class="ipad">
+    <form id="join" class="card" hidden>
+      <h1>Mit dem PC verbinden</h1>
+      <p>Scanne mit der Kamera den QR-Code am PC. Oder tippe den Code ein, der darunter steht.</p>
+      <label for="stationCode">Code der Station</label>
+      <input id="stationCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-1234" />
+      <p id="joinError" class="error" hidden>Dieser Code stimmt nicht. Er hat acht Zeichen.</p>
+      <button type="submit">Verbinden</button>
+    </form>
+    <main id="app" hidden>
+      <header>
+        <label class="sr" for="name">Dein Vorname</label>
+        <input id="name" maxlength="30" placeholder="Dein Vorname" autocomplete="off" />
+        <span id="status" role="status"></span>
+        <button id="change" type="button" class="quiet" title="Station wechseln">Station <b id="station"></b></button>
+        <button id="send" type="button" disabled>Laden</button>
+      </header>
+      <iframe id="ide" title="WebTigerPython" allow="cross-origin-isolated; clipboard-write; fullscreen"></iframe>
+      <p id="veil">Der Editor wird geladen …</p>
+      <div id="toast" role="alert" hidden></div>
+    </main>
+    <script type="module" src="/src/ipad/main.ts"></script>
+  </body>
+</html>

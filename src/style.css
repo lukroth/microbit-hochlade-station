@@ -1,0 +1,65 @@
+:root {
+  --blue: #1d4ed8;
+  --ok: #15803d;
+  --warn: #b45309;
+  --bad: #b91c1c;
+  --ink: #0f172a;
+  --soft: #475569;
+  --line: #cbd5e1;
+  font: 17px/1.45 system-ui, sans-serif;
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100dvh; background: #f8fafc; }
+h1, h2, p { margin: 0; }
+input, button { font: inherit; border-radius: 10px; min-height: 44px; padding: 0 14px; }
+input { border: 1px solid var(--line); background: #fff; color: inherit; }
+button { border: 0; background: var(--blue); color: #fff; font-weight: 600; cursor: pointer; }
+button:disabled { background: #cbd5e1; color: #475569; cursor: default; }
+button.quiet { background: #fff; color: var(--ink); border: 1px solid var(--line); font-weight: 400; }
+:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.error { color: var(--bad); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.card { max-width: 420px; margin: 12dvh auto 0; padding: 28px; display: grid; gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.card h1 { font-size: 1.5rem; }
+.card input { font-size: 1.4rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.ipad #app { height: 100dvh; display: flex; flex-direction: column; }
+.ipad header { display: flex; gap: 10px; align-items: center; padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)); padding-top: max(8px, env(safe-area-inset-top)); background: #fff; border-bottom: 1px solid var(--line); }
+.ipad header #name { width: 11rem; min-width: 7rem; }
+.ipad header #status { flex: 1; min-width: 0; color: var(--soft); }
+.ipad header #status::before { content: ''; display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.5em; border-radius: 50%; background: #94a3b8; }
+.ipad header #status[data-state='bereit']::before { background: var(--ok); }
+.ipad header #status[data-state='laedt']::before { background: var(--blue); }
+.ipad header #status[data-state='fertig']::before, .ipad header #status[data-state='fehler']::before, .ipad header #status[data-state='mehrere']::before { background: var(--warn); }
+.ipad header #status[data-state='offline']::before { background: var(--bad); }
+.ipad header .quiet { white-space: nowrap; font-size: 0.85rem; }
+.ipad header #send { min-width: 7rem; }
+.ipad iframe { flex: 1; width: 100%; border: 0; }
+#veil { position: fixed; inset: 61px 0 0; display: grid; place-content: center; background: #f8fafc; color: var(--soft); font-size: 1.2rem; }
+#toast { position: fixed; left: 50%; bottom: 28px; translate: -50% 0; max-width: min(90vw, 34rem); padding: 14px 20px; border-radius: 12px; background: var(--bad); color: #fff; font-weight: 600; box-shadow: 0 8px 30px #0f172a40; }
+#toast[data-ok='true'] { background: var(--ok); }
+@media (max-width: 700px) { .ipad header { flex-wrap: wrap; } .ipad header #status { order: 5; flex-basis: 100%; } .ipad header #name { flex: 1; } }
+
+.station { display: flex; flex-direction: column; gap: 16px; padding: 24px; }
+.station main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; }
+.station .now { display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 40px; border-radius: 24px; background: #475569; color: #fff; overflow-wrap: anywhere; }
+.station .now h1 { font-size: clamp(2.6rem, 7vw, 6rem); line-height: 1.05; }
+.station .now p { font-size: clamp(1.3rem, 2.4vw, 2rem); }
+.station .now progress { width: 100%; height: 18px; accent-color: #fff; }
+.station[data-state='bereit'] .now, .station[data-state='laedt'] .now { background: var(--blue); }
+.station[data-state='fertig'] .now { background: var(--ok); }
+.station[data-state='fehler'] .now { background: var(--bad); }
+.station[data-state='mehrere'] .now { background: var(--warn); }
+.station aside { display: grid; gap: 12px; align-content: center; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 24px; }
+.station aside h2 { font-size: 1.3rem; }
+.station #host { overflow-wrap: anywhere; }
+.station #qr svg { display: block; width: 100%; height: auto; }
+.station #code { font: 700 1.9rem ui-monospace, monospace; letter-spacing: 0.04em; }
+.station details { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.station details p { margin-top: 10px; max-width: 60rem; }
+.station summary { cursor: pointer; }
+#overlay { position: fixed; inset: 0; display: grid; place-content: center; padding: 40px; background: #0f172aee; color: #fff; font-size: 1.8rem; text-align: center; }
+@media (max-width: 900px) { .station main { grid-template-columns: 1fr; } }
